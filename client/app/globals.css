@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root
+ {
+  height: 100%;
+  width: 100%;
+  @apply text-sm bg-gray-500 text-gray-900; /* Single @apply with space separation */
+}
