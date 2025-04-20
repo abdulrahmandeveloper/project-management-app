@@ -1,14 +1,32 @@
 import React from "react";
-import { Search, Settings } from "lucide-react";
+import { MenuIcon, Search, Settings } from "lucide-react";
 import Link from "next/link";
+import { useAppDispatch, useAppSelector } from "@/redux";
+import { setIsSidebarCollapsed } from "@/state";
 
 //dark:bg-dark-bg for the main div.
 //dark:bg-gray-700 dark:text-white  dark:placeholder-white for the input style.
 const index = () => {
+
+  const dispatch = useAppDispatch();
+  const isSidebarCollapsed = useAppSelector((state)=>state.global.isSidebarCollapsed)
+
+  const  isDarkMode = useAppSelector((state)=>state.global.isSidebarCollapsed)
+
+
   return (
     <div className="flex items-center justify-between bg-white px-4 py-3 dark:px-4 dark:py-3">
       {/* SearchBar */}
       <div className="flex items-center gap-8">
+        {
+          !isSidebarCollapsed ? null : (
+            <button 
+            onClick={()=>dispatch(setIsSidebarCollapsed(!isSidebarCollapsed))}
+            >
+              <MenuIcon className="h-8 w-8 "></MenuIcon>
+            </button>
+          )
+        }
         <div className="relative flex h-min w-[200px]">
           <Search className="absolute top-1/2 left-[4px] mr-2 h-5 w-5 -translate-y-1/2 transform cursor-pointer" />
           <input
