@@ -1,8 +1,8 @@
 import React from "react";
-import { MenuIcon, Search, Settings } from "lucide-react";
+import { MenuIcon, Moon, Search, Settings, Sun } from "lucide-react";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/redux";
-import { setIsSidebarCollapsed } from "@/state";
+import { setIsDarkMode, setIsSidebarCollapsed } from "@/state";
 
 //dark:bg-dark-bg for the main div.
 //dark:bg-gray-700 dark:text-white  dark:placeholder-white for the input style.
@@ -38,6 +38,16 @@ const index = () => {
       </div>
       {/* icons */}
       <div className="flex items-center">
+        <button 
+        onClick={()=>dispatch(setIsDarkMode(!isDarkMode))}
+         className={isDarkMode? `h-min w-min ronded p-2 `: 'h-min w-min rounded p-2'}
+         >
+          {isDarkMode?(
+            <Sun className="h-6 w-6 cursor-pointer"></Sun>
+          ):(
+              <Moon className="h-6 w-6 cursor-pointer"></Moon>
+          )}
+         </button>
         <Link
           href="/settings"
           className="h-min w-min rounded p-2 hover:bg-gray-200"

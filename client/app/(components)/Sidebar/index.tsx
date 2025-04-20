@@ -2,7 +2,12 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { LockIcon } from "lucide-react";
+import { HomeIcon, Icon, LockIcon, LucideIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useAppDispatch, useAppSelector } from "@/redux";
+import Home from "@/page";
+import Link from 'next/link';
+
 
 // for the sidebarclassnames valiable :dark:bg-black
 // dark:bg-black for third div.
@@ -36,7 +41,10 @@ const index = () => {
             </div>
           </div>
           {/* Navbar links */}
-          <div className=""></div>
+          <div className="z-10 w-full">
+            he
+            <SidebarLink label="Home" ></SidebarLink>
+          </div>
         </div>
         Sidebar
       </div>
@@ -45,3 +53,37 @@ const index = () => {
 };
 
 export default index;
+
+
+interface sidebarLinkProps {
+  href?:string,
+  icon?:LucideIcon,
+  iscollapse?:boolean,
+  label?: string
+}
+
+const SidebarLink = ({
+  href,
+  icon,
+  label,
+}: {
+  href: string;
+  icon: any;
+  label: string;
+}) => {
+  const pathname = usePathname();
+  const isActive = pathname === href;
+
+  return (
+    <Link href={href}>
+      <div
+        className={`flex items-center gap-3 p-2 rounded-md hover:bg-gray-100 ${
+          isActive ? "bg-gray-200" : ""
+        }`}
+      >
+        <Icon className="h-5 w-5 text-gray-700" />
+        <span className="text-gray-800 font-medium">{label}</span>
+      </div>
+    </Link>
+  );
+};
