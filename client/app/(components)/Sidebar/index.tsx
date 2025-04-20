@@ -1,13 +1,12 @@
+While in the below code, I can't see the home link without any errors, without any errors.
 "use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { HomeIcon, Icon, LockIcon, LucideIcon } from "lucide-react";
+import { HomeIcon, Icon, Link, LockIcon, LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/redux";
 import Home from "@/page";
-import Link from 'next/link';
-
 
 // for the sidebarclassnames valiable :dark:bg-black
 // dark:bg-black for third div.
@@ -43,7 +42,7 @@ const index = () => {
           {/* Navbar links */}
           <div className="z-10 w-full">
             he
-            <SidebarLink label="Home" ></SidebarLink>
+            <SidebarLink icon={HomeIcon} label="Home" href="/"></SidebarLink>
           </div>
         </div>
         Sidebar
@@ -56,34 +55,42 @@ export default index;
 
 
 interface sidebarLinkProps {
-  href?:string,
-  icon?:LucideIcon,
+  href:string,
+  icon:LucideIcon,
   iscollapse?:boolean,
-  label?: string
+  label: string
 }
 
-const SidebarLink = ({
+
+const SidebarLink=({
   href,
   icon,
-  label,
-}: {
-  href: string;
-  icon: any;
-  label: string;
-}) => {
-  const pathname = usePathname();
-  const isActive = pathname === href;
+ // iscollapse,
+  label 
+}:sidebarLinkProps)=>{
+const pathname = usePathname()
+const isactive = pathname === href || 
+(pathname==='/'&& href==='/dashboard')
+const screenwidth = window.innerWidth
 
-  return (
-    <Link href={href}>
-      <div
-        className={`flex items-center gap-3 p-2 rounded-md hover:bg-gray-100 ${
-          isActive ? "bg-gray-200" : ""
-        }`}
-      >
-        <Icon className="h-5 w-5 text-gray-700" />
-        <span className="text-gray-800 font-medium">{label}</span>
-      </div>
-    </Link>
-  );
-};
+
+const dispatch = useAppDispatch();
+const isSidebarCollapsed = useAppSelector((state)=>state.global.isSidebarCollapsed)
+
+return (
+  <Link href={href} className="w-full">
+    <div 
+    className={ `flex relative cursor-pointer items-center gap-3 transition-colors hover:bg-gray-100 
+    ${isactive ? 'bg-gray-100 text-white':''}` }
+    >
+      {isactive&&(
+        <div className="absolute left-0 top-0 h-[100%] w-[5px] bg-blue-200"></div>
+      )}
+      <Icon 
+      className="h-6 w-6 text-gray-800">
+        <span className={`font-medium text-gray-800`}>{label}</span>
+       </Icon>
+    </div>
+  </Link>
+)
+}
