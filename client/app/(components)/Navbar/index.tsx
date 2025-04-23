@@ -23,7 +23,7 @@ const index = () => {
             <button 
             onClick={()=>dispatch(setIsSidebarCollapsed(!isSidebarCollapsed))}
             >
-              <MenuIcon className="h-8 w-8 "></MenuIcon>
+              <MenuIcon className="h-8 w-8 cursor-pointer"></MenuIcon>
             </button>
           )
         }
