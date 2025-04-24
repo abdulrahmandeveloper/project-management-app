@@ -147,7 +147,7 @@ const SidebarLink=({
 const pathname = usePathname()
 const isactive = pathname === href || (pathname==='/'&& href==='/dashboard');
 const screenwidth = window.innerWidth
-console.log('is active boolean: ',isactive)
+//console.log('is active boolean: ',isactive)
 
 
 return (

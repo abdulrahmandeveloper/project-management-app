@@ -42,12 +42,15 @@ async function main() {
     const filePath = path.join(dataDirectory, fileName);
     const jsonData = JSON.parse(fs.readFileSync(filePath, "utf-8"));
     const modelName = path.basename(fileName, path.extname(fileName));
+    console.log(`Seeding: ${modelName}`, jsonData);
     const model: any = prisma[modelName as keyof typeof prisma];
     console.log("Reading data from:", filePath);
+    console.log(`Seeded ${modelName} with data from ${fileName}`);
 
     try {
       for (const data of jsonData) {
         console.log(`Seeding model: ${modelName}`, data);
+
         await model.create({ data });
       }
       console.log(`Seeded ${modelName} with data from ${fileName}`);
