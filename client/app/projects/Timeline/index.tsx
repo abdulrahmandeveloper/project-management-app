@@ -1,0 +1,93 @@
+import { useAppSelector } from '@/redux';
+import { useGetTasksQuery } from '@/state/api';
+import React, { useMemo, useState } from 'react'
+import {DisplayOption, Gantt, ViewMode} from 'gantt-task-react'
+import  'gantt-task-react/dist/index.css'
+
+type props = {
+    id:string;
+    setisModalNewTaskOpen:(isOpen:boolean) =>void;
+}
+
+type TaskType = "task" | 'milestone' | 'project';
+
+const Timeline = ({id,setisModalNewTaskOpen}:props) => {
+    const isDarkMode = useAppSelector((state)=> state.global.isDarkMode);
+
+     const {data:tasks,error,isLoading} = 
+        useGetTasksQuery({projectId: Number(id)});
+    
+    if(isLoading) return <div>Loading...</div>
+    if (error) return <div>An error occured while bringing the tasks!</div>
+    
+
+    const [displayOptions, setDisplayOptions] = useState<DisplayOption>({
+        viewMode:ViewMode.Month,
+        locale: 'en-US'
+    });
+
+    const ganttTasks = useMemo(()=>{
+        return (
+            tasks?.map((task)=>({
+                start: new Date(task.startDate as string),
+                end:new Date(task.dueDate as string),
+                name: task.title,
+                id: `task-${task.id}`,
+                type: "task" as TaskType,
+                progress: task.points ? (task.points /10) * 100 : 0,
+                isDisabled:false
+            }))
+        )
+    },[tasks])
+
+
+    const handleViewmodeChange = (
+        event: React.ChangeEvent<HTMLSelectElement>
+    ) => {
+        setDisplayOptions((prev) =>({
+            ...prev,
+            ViewMode:event.target.value as ViewMode,
+        }))
+    }
+  return (
+    <div className='px-4 xl:px-6'>
+      <div className="flex flex-wrap items-center justify-between gap-2 py-5">
+        <h1 className="me-2 text-lg font-bold">Project Tasks Timeline</h1>
+        <div className="relative inline-block w-64">
+            <select name="" id="" 
+            className="focus:shadow-outline block w-full appearance-none rounded border border-gray-400 bg-white px-4 py-2 pr-8 leading-tight shadow hover:border-gray-500 focus:outline-none"
+            value={displayOptions.viewMode}
+            onChange={handleViewmodeChange}
+            >
+                <option value={ViewMode.Day}>Day</option>
+                <option value={ViewMode.Week}>Week</option>
+                <option value={ViewMode.Day}>Month</option>
+
+            </select>
+        </div>
+      </div>
+
+      <div className="overflow-hidden rounded-md bg-white shadow"> 
+        <div className="timeline">
+            <Gantt
+            tasks={ganttTasks}
+            {...displayOptions}
+            columnWidth={displayOptions.viewMode === ViewMode.Month ? 150 : 100}
+            listCellWidth='100px'
+            barBackgroundColor={isDarkMode ? '#101214' : '#aeb8c2'}
+            barBackgroundSelectedColor={isDarkMode ? '#000' : '#9ba1a6'}
+            ></Gantt>
+        </div>
+        <div className="px-4 pb-5 pt-1">
+            <button className="flex items-center rounded- bg-blue-300 px-3 py-2 text-white hover:bg-blue-600"
+            onClick={()=>setisModalNewTaskOpen(true)}
+            >
+                Add new Task
+            </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Timeline

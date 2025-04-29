@@ -141,7 +141,7 @@ const TaskColumn = ({
     const formattedDueDate = task.dueDate ? format(new Date(task.dueDate), "P") : '';
 
     const numberOfComments = (task.comments && task.comments.length) || 0;
-    const priorityTag = ({priority} : {priority:TaskType["priority"]}) => (
+    const PriorityTag = ({priority} : {priority:TaskType["priority"]}) => (
         <div className={`rounded-full px-2 py-1 text-xs font-semibold *
             ${
                 priority === "Urgent"
@@ -176,7 +176,7 @@ const TaskColumn = ({
             <div className="p-4 ,d:p-6">
                 <div className="flex items-start justify-between">
                     <div className="flex flex-1 flex-wrap items-center gap-2">
-                        {task.priority && <priorityTag priority={task.priority}/>}
+                        {task.priority && <PriorityTag priority={task.priority}/>}
                         <div className="flex gap-2">
                             {taskTagsSplit.map((tag)=>(
                                 <div className="rounded-full bg-blue-100 px-2 py-1 text-xs"
@@ -210,24 +210,24 @@ const TaskColumn = ({
                 <div className="mt-3 flex items-center justify-between">
                     <div className='flex -space-x-[6px] overflow-hidden'>
                         {task.assignee && (
-                            <image 
+                            <Image 
                             key={task.assignee.useId}
                             src={`/${task.assignee.profilePictureUrl!}`}
                             alt={task.assignee.username}
                             width={30}
                             height={30}
                             className='h-8 w-8 rounded-full border-2 border-white object-cover'
-                            ></image>
+                            ></Image>
                         )}
                            {task.author && (
-                            <image 
+                            <Image 
                             key={task.author.useId}
                             src={`/${task.author.profilePictureUrl!}`}
                             alt={task.author.username}
                             width={30}
                             height={30}
                             className='h-8 w-8 rounded-full border-2 border-white object-cover'
-                            ></image>
+                            ></Image>
                         )}
                     </div>
                     <div className="flex items-center text-gray-500">
