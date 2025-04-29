@@ -3,28 +3,27 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export const getTasks = async (
-    req:Request,
-    res:Response
-):Promise<void> =>{
-    const {projectId} = req.query;
+export const getTasks = async (req: Request, res: Response): Promise<void> => {
+    const { projectId } = req.query;
     try {
-        const tasks = await prisma.task.findMany({
-            where:{
-                projectId: Number(projectId)
-            },
-            include:{
-                author:true,
-                assignee:true,
-                comments:true,
-                attachments:true
-            }
-        });
-        res.json(tasks);
-    } catch  (error:any) {
-        res.status(500).json({message: `Error retrieving tasks. ${error.message} `});
+      const tasks = await prisma.task.findMany({
+        where: {
+          projectId: Number(projectId),
+        },
+        include: {
+          author: true,
+          assignee: true,
+          comments: true,
+          attachments: true,
+        },
+      });
+      res.json(tasks);
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: `Error retrieving tasks: ${error.message}` });
     }
-}
+  };
 
 
 export const createTask = async (
@@ -70,6 +69,32 @@ export const createTask = async (
     }
 }
 
+
+
+
+
+export const updateTaskStatus = async (
+    req:Request,
+    res:Response
+):Promise<void> =>{
+
+    const {taskId} = req.params;
+    const {status} = req.body;
+
+    try {
+        const updatedTasks = await prisma.task.update({
+            where:{
+                id: Number(taskId)
+                },
+           data:{
+                status: status
+           }
+        });
+        res.json(updatedTasks);
+    } catch  (error:any) {
+        res.status(500).json({message: `Error updating tasks. ${error.message} `});
+    }
+}
 
 
 export default getTasks;

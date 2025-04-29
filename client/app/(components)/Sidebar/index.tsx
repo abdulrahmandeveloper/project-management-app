@@ -2,12 +2,14 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { AlertCircle, AlertOctagon, AlertTriangle, Briefcase, ChevronDown, ChevronUp, HomeIcon, Layers3, LockIcon, LucideIcon, Search, Settings, ShieldAlert, User, Users, X } from "lucide-react";
+import { AlertCircle, AlertOctagon, AlertTriangle, Briefcase, ChevronDown, ChevronUp, HomeIcon, Layers3, LockIcon, LucideIcon, Search, Settings, ShieldAlert, User, 
+  Users, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/redux";
 //import Home from "@/page";
 import Link from "next/link";
 import { setIsSidebarCollapsed } from "@/state";
+import { useGetProjectsQuery } from "@/state/api";
 
 // for the sidebarclassnames valiable :dark:bg-black
 // dark:bg-black for third div.
@@ -20,6 +22,14 @@ import { setIsSidebarCollapsed } from "@/state";
 const Index = () => {
   const [showProjects, setShowProjects] = useState(true);
   const [showPriority, setShowPriority] = useState(true);
+
+  const {data:projects,isLoading,isError, error  } = useGetProjectsQuery()
+  console.log("projects ",projects);
+  console.log("loading ",isLoading);
+  console.log("iserror ",isError);
+  console.log("error: ",error);
+
+
 
   const dispatch = useAppDispatch();
   const isSidebarCollapsed = useAppSelector((state)=>state.global.isSidebarCollapsed)
@@ -81,6 +91,16 @@ const Index = () => {
           )}
         </button>
 
+        {/* project list  */}
+          {showProjects && projects?.map((project)=>(
+            <SidebarLink 
+              key={project.id}
+              icon={Briefcase}
+              label={project.name}
+              href={`/projects/${project.id}`}
+            />
+          ))}
+
 
          {/* PRIORITIES LINKS */}
          <button
@@ -121,7 +141,6 @@ const Index = () => {
         )}
 
         </div>
-        Sidebar
       </div>
     </div>
   );
@@ -146,7 +165,7 @@ const SidebarLink=({
 }:sidebarLinkProps)=>{
 const pathname = usePathname()
 const isactive = pathname === href || (pathname==='/'&& href==='/dashboard');
-const screenwidth = window.innerWidth
+//const screenwidth = window.innerWidth
 //console.log('is active boolean: ',isactive)
 
 
@@ -154,10 +173,10 @@ return (
   <Link href={href} className="w-full">
     <div 
     className={ `flex relative cursor-pointer items-center gap-3 transition-colors hover:bg-gray-200 
-    ${isactive ? 'bg-gray-100 text-white ':''} justify-start px-8 py-3` }
+    ${isactive ? 'bg-gray-200 text-white ':''} justify-start px-8 py-3` }
     >
       {isactive && (
-          <div className="absolute left-0 top-0 h-[100%] w-[7.5px] bg-blue-300" />
+          <div className="absolute left-0 top-0 h-[100%] w-[7.5px] bg-blue-500" />
         )}
       <Icon 
       className="h-6 w-6 text-gray-800">

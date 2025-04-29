@@ -31,7 +31,6 @@ if(isDarkMode){
       <main className={`flex w-full flex-col bg-gray-50 ${isSidebarCollapsed ? "": 'md:pl-64'}`}>
         {/* NavBar */}
         <Navbar />
-        navbar
         {children}
       </main>
     </div>
