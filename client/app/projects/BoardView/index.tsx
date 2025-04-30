@@ -8,12 +8,12 @@ import Image from "next/image";
 
 type props ={
     id:string;
-    setisModalNewTaskOpen:(isOpen:boolean) =>void;
+    setIsModalNewTaskOpen:(isOpen:boolean) =>void;
 }
 
 const taskStatus = ["To Do", "Work in Progress", "UnderReview", "Completed"]
 
-const index = ({id,setisModalNewTaskOpen}:props) => {
+const index = ({id,setIsModalNewTaskOpen}:props) => {
 
     const {data:tasks,isLoading,
         error} = useGetTasksQuery({
@@ -39,7 +39,7 @@ const index = ({id,setisModalNewTaskOpen}:props) => {
                 status={status}
                 tasks={tasks || []}
                 moveTask={moveTask}
-                setisModalNewTaskOpen={setisModalNewTaskOpen}
+                setIsModalNewTaskOpen={setIsModalNewTaskOpen}
                 ></TaskColumn>
             ))}
         </div>

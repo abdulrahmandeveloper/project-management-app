@@ -6,12 +6,12 @@ import  'gantt-task-react/dist/index.css'
 
 type props = {
     id:string;
-    setisModalNewTaskOpen:(isOpen:boolean) =>void;
+    setIsModalNewTaskOpen:(isOpen:boolean) =>void;
 }
 
 type TaskType = "task" | 'milestone' | 'project';
 
-const Timeline = ({id,setisModalNewTaskOpen}:props) => {
+const Timeline = ({id,setIsModalNewTaskOpen}:props) => {
     const isDarkMode = useAppSelector((state)=> state.global.isDarkMode);
 
      const {data:tasks,error,isLoading} = 
@@ -80,7 +80,7 @@ const Timeline = ({id,setisModalNewTaskOpen}:props) => {
         </div>
         <div className="px-4 pb-5 pt-1">
             <button className="flex items-center rounded- bg-blue-300 px-3 py-2 text-white hover:bg-blue-600"
-            onClick={()=>setisModalNewTaskOpen(true)}
+            onClick={()=>setIsModalNewTaskOpen(true)}
             >
                 Add new Task
             </button>

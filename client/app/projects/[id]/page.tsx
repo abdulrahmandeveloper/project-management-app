@@ -12,7 +12,7 @@ type props = {
     params: {id:string}
 
 }
-const page = ({params}:props) => {
+const Page = ({params}:props) => {
     const {id} = params;
     const [activeTab, setActiveTab] = useState("Board");
     const [isModalNewTaskOpen, setIsModalNewTaskOpen ] = useState(false);
@@ -38,4 +38,4 @@ const page = ({params}:props) => {
   )
 }
 
-export default page
+export default Page

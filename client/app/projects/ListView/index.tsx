@@ -5,10 +5,10 @@ import React from 'react'
 
 type props ={
     id:string;
-    setisModalNewTaskOpen:(isOpen:boolean) =>void;
+    setIsModalNewTaskOpen:(isOpen:boolean) =>void;
 }
 
-const index = ({id,setisModalNewTaskOpen}:props) => {
+const index = ({id,setIsModalNewTaskOpen}:props) => {
 
     const {data:tasks,error,isLoading} = 
     useGetTasksQuery({projectId: Number(id)});
@@ -19,6 +19,7 @@ const index = ({id,setisModalNewTaskOpen}:props) => {
 
   return (
     <div className='px-4 pb-8 xl:px-6 '>
+      There is a problem, it won't show them all?
       <div className="pt-5">
         <Header name='List'></Header>
       </div>

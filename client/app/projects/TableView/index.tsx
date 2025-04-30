@@ -3,12 +3,11 @@ import { useAppSelector } from "@/redux";
 import { useGetTasksQuery } from "@/state/api";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { dataGridClassNames, dataGridSxStyles } from "lib/utils";
-import { Columns } from "lucide-react";
 import React from "react";
 
 type props = {
     id:string;
-    setisModalNewTaskOpen:(isOpen:boolean) =>void;
+    setIsModalNewTaskOpen:(isOpen:boolean) =>void;
 }
 
 
@@ -57,18 +56,18 @@ const columns: GridColDef[] = [
       field: "author",
       headerName: "Author",
       width: 150,
-      renderCell: (params) => params.value || "Unknown",
+      renderCell: (params) => params.value?.username || "Unknown",
     },
     {
       field: "assignee",
       headerName: "Assignee",
       width: 150,
-      renderCell: (params) => params.value?.assignee || "Unassigned",
+      renderCell: (params) => params.value?.username || "Unassigned",
     },
   ];
   
 
-const TableView = ({id,setisModalNewTaskOpen}:props) => {
+const TableView = ({id,setIsModalNewTaskOpen}:props) => {
 
      const isDarkMode = useAppSelector((state)=> state.global.isDarkMode);
     
@@ -81,6 +80,9 @@ const TableView = ({id,setisModalNewTaskOpen}:props) => {
 
 
     console.log("data grid: ",dataGridClassNames)
+    console.log("Tasks data for DataGrid:", tasks); // <--- Add this line
+
+
   return (
     <div className="h-[540px] w-full px-4 pb-8 xl:px-6">
     <div className="pt-5">
@@ -89,7 +91,7 @@ const TableView = ({id,setisModalNewTaskOpen}:props) => {
         buttonComponent={
           <button
             className="flex items-center rounded bg-blue-primary px-3 py-2 text-white hover:bg-blue-600"
-            onClick={() => setisModalNewTaskOpen(true)}
+            onClick={() => setIsModalNewTaskOpen(true)}
           >
             Add Task
           </button>
