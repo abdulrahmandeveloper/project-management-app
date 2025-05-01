@@ -89,9 +89,9 @@ const TableView = ({id,setIsModalNewTaskOpen}:props) => {
       <Header
         name="Table"
         buttonComponent={
-          <button
-            className="flex items-center rounded bg-blue-primary px-3 py-2 text-white hover:bg-blue-600"
-            onClick={() => setIsModalNewTaskOpen(true)}
+          <button 
+          className='flex items-center rounded bg-blue-500 px-3 py-2 text-white hover:bg-blue-600'
+          onClick={()=>setIsModalNewTaskOpen(true)}
           >
             Add Task
           </button>

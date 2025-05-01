@@ -6,7 +6,7 @@ import BoardView from '../BoardView';
 import ListView from '../ListView';
 import Timeline from '../Timeline';
 import TableView from '../TableView';
-
+import ModalNewTask from '@/(components)/ModaNewTask'
 type props = {
 
     params: {id:string}
@@ -20,7 +20,11 @@ const Page = ({params}:props) => {
 
   return (
     <div>
-      {/* modal new task */}
+      <ModalNewTask 
+      isOpen={isModalNewTaskOpen}
+      onClick={()=>setIsModalNewTaskOpen(false)}
+      id={id}
+      /> 
       <ProjectHeader activeTab={activeTab} setActiveTab={setActiveTab}/>
      {activeTab === "Board" && (
         <BoardView id={id} setIsModalNewTaskOpen={setIsModalNewTaskOpen} />
