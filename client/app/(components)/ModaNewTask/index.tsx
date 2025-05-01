@@ -10,7 +10,7 @@ onClose: ()=> void;
 id:string
 }
 
-const index = ({isOpen,onClose,id}:props) => {
+const index = ({isOpen,onClose,id = null}:props) => {
     const [createTask , {isLoading}] = useCreateTaskMutation();
     const [title,setTitle] = useState("")
     const [description,setDescription] = useState("")

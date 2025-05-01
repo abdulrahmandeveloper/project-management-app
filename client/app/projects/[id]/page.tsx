@@ -22,7 +22,7 @@ const Page = ({params}:props) => {
     <div>
       <ModalNewTask 
       isOpen={isModalNewTaskOpen}
-      onClick={()=>setIsModalNewTaskOpen(false)}
+      onClose={()=>setIsModalNewTaskOpen(false)}
       id={id}
       /> 
       <ProjectHeader activeTab={activeTab} setActiveTab={setActiveTab}/>

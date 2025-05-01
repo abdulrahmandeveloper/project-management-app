@@ -46,7 +46,7 @@ const Timeline = ({id,setIsModalNewTaskOpen}:props) => {
     ) => {
         setDisplayOptions((prev) =>({
             ...prev,
-            ViewMode:event.target.value as ViewMode,
+            viewMode:event.target.value as viewMode,
         }))
     }
   return (
@@ -61,7 +61,7 @@ const Timeline = ({id,setIsModalNewTaskOpen}:props) => {
             >
                 <option value={ViewMode.Day}>Day</option>
                 <option value={ViewMode.Week}>Week</option>
-                <option value={ViewMode.Day}>Month</option>
+                <option value={ViewMode.Month}>Month</option>
 
             </select>
         </div>
