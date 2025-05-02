@@ -6,7 +6,8 @@ import helmet from "helmet";
 import morgan from "morgan";
 import projectRoutes from "./routes/projectRoutes";
 import taskRoutes from './routes/taskRoutes'
-
+//import { Search } from "./controllers/searchController";
+import searchRoute from "./routes/searchRoutes"
 /* route imports */
 
 /* configurations */
@@ -27,7 +28,7 @@ app.get("/",(req,res)=>{
 
 app.use("/projects",projectRoutes);
 app.use("/tasks",taskRoutes);
-
+app.use("/search",searchRoute)
 
 /* server */
 const port = process.env.PORT || 8000;
