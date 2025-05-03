@@ -4,12 +4,13 @@ import bodyParser from "body-parser";
 import cors from 'cors';
 import helmet from "helmet";
 import morgan from "morgan";
+
+/* route imports */
 import projectRoutes from "./routes/projectRoutes";
 import taskRoutes from './routes/taskRoutes'
 //import { Search } from "./controllers/searchController";
 import searchRoute from "./routes/searchRoutes"
-/* route imports */
-
+import userRoutes from './routes/userRoutes'
 /* configurations */
 dotenv.config();
 const app = express();
@@ -29,6 +30,7 @@ app.get("/",(req,res)=>{
 app.use("/projects",projectRoutes);
 app.use("/tasks",taskRoutes);
 app.use("/search",searchRoute)
+app.use('/users',userRoutes)
 
 /* server */
 const port = process.env.PORT || 8000;
