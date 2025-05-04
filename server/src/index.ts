@@ -11,6 +11,9 @@ import taskRoutes from './routes/taskRoutes'
 //import { Search } from "./controllers/searchController";
 import searchRoute from "./routes/searchRoutes"
 import userRoutes from './routes/userRoutes'
+import teamRoutes from './/routes/teamRoutes'
+
+
 /* configurations */
 dotenv.config();
 const app = express();
@@ -31,6 +34,8 @@ app.use("/projects",projectRoutes);
 app.use("/tasks",taskRoutes);
 app.use("/search",searchRoute)
 app.use('/users',userRoutes)
+app.use('/teams',teamRoutes)
+
 
 /* server */
 const port = process.env.PORT || 8000;
