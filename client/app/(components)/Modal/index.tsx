@@ -14,7 +14,7 @@ const index = ({children,isOpen,onClose,name}:props) => {
     if (!isOpen) return null;
 
   return ReactDOM.createPortal(
-    <div className='fixed inset-0 flex h-full items-center justify-center overflow-y-auto bg-gray-600 bg-opacity-50	  p-4'
+    <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-500	  p-4'
     
     >
       <div className="w-full max-w-2xl rounded-lg bg-white p-4 shadow-lg">

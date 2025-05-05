@@ -102,9 +102,8 @@ const TableView = ({id,setIsModalNewTaskOpen}:props) => {
     <DataGrid
       rows={tasks || []}
       columns={columns}
-      //className={dataGridClassNames}
-      sx={dataGridSxStyles(isDarkMode)}
-    />
+      className={dataGridClassNames}
+        />
   </div>
   )
 }

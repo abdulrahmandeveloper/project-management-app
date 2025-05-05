@@ -7,7 +7,7 @@ import { formatISO } from 'date-fns';
 type props ={
 isOpen:boolean;
 onClose: ()=> void;
-id:string
+id?:string | null
 }
 
 const index = ({isOpen,onClose,id = null}:props) => {
@@ -21,10 +21,10 @@ const index = ({isOpen,onClose,id = null}:props) => {
     const [dueDate,setDueDate] = useState("")
     const [authorUserId,setAuthorUserId] = useState("")
     const [assignedUserId,setAssignedUserId] = useState("")
-
+    const [projectId, setProjectId] = useState('')
 
     const handleSubmit = async () =>{
-        if (!title || !authorUserId ) return;
+        if (!title || !authorUserId || !(id !== null || projectId)) return;
 
         const formattedStartDate = formatISO(new Date(startDate),{
           representation: 'complete'
@@ -44,12 +44,12 @@ const index = ({isOpen,onClose,id = null}:props) => {
             dueDate:formattedDueDate,
             authorUserId: parseInt(authorUserId),
             assignedUserId :parseInt(assignedUserId),
-            projectId : Number(id)
+            projectId : id !== null ? Number(id) : Number(projectId)
         })
     };
 
     const isFormValid = () => {
-        return title && authorUserId;
+        return title && authorUserId && !(id !== null || projectId);
     }
 
     const inputStyle = "w-full rounded border border-gray-300 p-2 shadow-sm"
@@ -58,7 +58,8 @@ const index = ({isOpen,onClose,id = null}:props) => {
 
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} name='Create new Task'>
+    <div className="">
+      <Modal isOpen={isOpen} onClose={onClose} name='Create new Task'>
       <form className='mt-4 space-y-6' 
       onSubmit={(e)=> {
         e.preventDefault();
@@ -114,19 +115,25 @@ const index = ({isOpen,onClose,id = null}:props) => {
               value={assignedUserId} onChange={(e)=>setAssignedUserId(e.target.value)}
               />
           </div>
-
-          <button 
-            className={`mt-4 flex w-full justify-center rounded-md border border-transparent
-             bg-blue-800 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600
-             focus-offset-2 ${!isFormValid() || isLoading ? "cursor-not-allowed opacity-50" : ''}`}
-             type='submit'
-              disabled={!isFormValid() || isLoading}
-             >
-            {isLoading ? 'Creating...':'Create Task'}
-             </button>
+              {id === null && (
+                 <input type='text' className={inputStyle} placeholder='Project ID'
+                 value={projectId} onChange={(e)=>setProjectId(e.target.value)}
+                 />
+              )}
+              <button 
+                className={`mt-4 flex w-full justify-center rounded-md border border-transparent
+                 bg-blue-800 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600
+                focus-offset-2 ${!isFormValid() || isLoading ? "cursor-not-allowed opacity-50" : ''}`}
+               type='submit'
+                disabled={!isFormValid() || isLoading}
+              >
+              {isLoading ? 'Creating...':'Create Task'}
+               </button>
+          
          
       </form>
     </Modal>
+    </div>
   )
 }
 

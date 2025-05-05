@@ -19,7 +19,6 @@ const index = ({id,setIsModalNewTaskOpen}:props) => {
 
   return (
     <div className='px-4 pb-8 xl:px-6 '>
-      There is a problem, it won't show them all?
       <div className="pt-5">
         <Header name='List' 
           buttonComponent={
