@@ -1,113 +1,54 @@
+import AddNewTask from "@/(components)/AddNewTask";
 import Header from "@/(components)/Header";
 import { useAppSelector } from "@/redux";
 import { useGetTasksQuery } from "@/state/api";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
-import { dataGridClassNames, dataGridSxStyles } from "lib/utils";
+import { DataGrid } from "@mui/x-data-grid";
+import { dataGridClassNames } from "lib/utils";
 import React from "react";
+import { columns } from "./constants";
 
 type props = {
-    id:string;
-    setIsModalNewTaskOpen:(isOpen:boolean) =>void;
-}
+  id: string;
+  setIsModalNewTaskOpen: (isOpen: boolean) => void;
+};
 
+const TableView = ({ id, setIsModalNewTaskOpen }: props) => {
+  const isDarkMode = useAppSelector((state) => state.global.isDarkMode);
 
-const columns: GridColDef[] = [
-    {
-      field: "title",
-      headerName: "Title",
-      width: 100,
-    },
-    {
-      field: "description",
-      headerName: "Description",
-      width: 200,
-    },
-    {
-      field: "status",
-      headerName: "Status",
-      width: 130,
-      renderCell: (params) => (
-        <span className="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">
-          {params.value}
-        </span>
-      ),
-    },
-    {
-      field: "priority",
-      headerName: "Priority",
-      width: 75,
-    },
-    {
-      field: "tags",
-      headerName: "Tags",
-      width: 130,
-    },
-    {
-      field: "startDate",
-      headerName: "Start Date",
-      width: 130,
-    },
-    {
-      field: "dueDate",
-      headerName: "Due Date",
-      width: 130,
-    },
-    {
-      field: "author",
-      headerName: "Author",
-      width: 150,
-      renderCell: (params) => params.value?.username || "Unknown",
-    },
-    {
-      field: "assignee",
-      headerName: "Assignee",
-      width: 150,
-      renderCell: (params) => params.value?.username || "Unassigned",
-    },
-  ];
-  
+  const {
+    data: tasks,
+    error,
+    isLoading,
+  } = useGetTasksQuery({ projectId: Number(id) });
 
-const TableView = ({id,setIsModalNewTaskOpen}:props) => {
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>An error occured while bringing the tasks!</div>;
+  console.log("Table loading: ", tasks);
 
-     const isDarkMode = useAppSelector((state)=> state.global.isDarkMode);
-    
-    const {data:tasks,error,isLoading} = 
-            useGetTasksQuery({projectId: Number(id)});
-        
-     if(isLoading) return <div>Loading...</div>
-    if (error) return <div>An error occured while bringing the tasks!</div>
-    console.log("Table loading: ", tasks)
-
-
-    console.log("data grid: ",dataGridClassNames)
-    console.log("Tasks data for DataGrid:", tasks); // <--- Add this line
-
+  console.log("data grid: ", dataGridClassNames);
+  console.log("Tasks data for DataGrid:", tasks); // <--- Add this line
 
   return (
     <div className="h-[540px] w-full px-4 pb-8 xl:px-6">
-    <div className="pt-5">
-      <Header
-        name="Table"
-        buttonComponent={
-          <button 
-          className='flex items-center rounded bg-blue-500 px-3 py-2 text-white hover:bg-blue-600'
-          onClick={()=>setIsModalNewTaskOpen(true)}
-          >
-            Add Task
-          </button>
-        }
-        isSmallText
+      <div className="pt-5">
+        <Header
+          name="Table"
+          buttonComponent={
+            <AddNewTask
+              setIsModalNewTaskOpen={setIsModalNewTaskOpen}
+              text="Add Task"
+            ></AddNewTask>
+          }
+          isSmallText
+        />
+      </div>
+      <DataGrid
+        rows={tasks || []}
+        columns={columns}
+        className={dataGridClassNames}
       />
     </div>
-    <DataGrid
-      rows={tasks || []}
-      columns={columns}
-      className={dataGridClassNames}
-        />
-  </div>
-  )
-}
+  );
+};
 
-
-
-export default TableView
+export default TableView;

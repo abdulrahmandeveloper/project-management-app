@@ -8,6 +8,7 @@ import TaskCard from "@/(components)/TaskCard";
 import { DataGrid } from "@mui/x-data-grid";
 import { dataGridClassNames } from "lib/utils";
 import { columns } from "@/(interfaces)/reusable-priority-page.interface";
+import AddNewTask from "@/(components)/AddNewTask";
 
 type props = {
   priority: Priority;
@@ -45,12 +46,10 @@ const index = ({ priority }: props) => {
       <Header
         name={`${priority} Priorities`}
         buttonComponent={
-          <button
-            className="mr-3 rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700"
-            onClick={() => setIsModalNewTaskOpen(true)}
-          >
-            Add Task
-          </button>
+          <AddNewTask
+            setIsModalNewTaskOpen={setIsModalNewTaskOpen}
+            text="Add Task"
+          ></AddNewTask>
         }
       />
       <div className="mb-4 flex justify-start">

@@ -1,40 +1,24 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import Image from "next/image";
-import {
-  AlertCircle,
-  AlertOctagon,
-  AlertTriangle,
-  Briefcase,
-  ChevronDown,
-  ChevronUp,
-  HomeIcon,
-  Layers3,
-  LockIcon,
-  Search,
-  Settings,
-  ShieldAlert,
-  User,
-  Users,
-  X,
-} from "lucide-react";
-import { useAppDispatch, useAppSelector } from "@/redux";
-import { setIsSidebarCollapsed } from "@/state";
-import { useGetProjectsQuery } from "@/state/api";
-import SidebarLink from "./SidebarLink";
+import * as home from "./imports";
 
 const Index = () => {
-  const [showProjects, setShowProjects] = useState(true);
-  const [showPriority, setShowPriority] = useState(true);
-  const dispatch = useAppDispatch();
-  const isSidebarCollapsed = useAppSelector(
+  const [showProjects, setShowProjects] = home.useState(true);
+  const [showPriority, setShowPriority] = home.useState(true);
+  const [custmer_name, setCustomer_name] = home.useState<string>("Abdulrahman");
+  const dispatch = home.useAppDispatch();
+  const isSidebarCollapsed = home.useAppSelector(
     (state) => state.global.isSidebarCollapsed,
   );
-  const { data: projects, isLoading, isError, error } = useGetProjectsQuery();
+  const {
+    data: projects,
+    isLoading,
+    isError,
+    error,
+  } = home.useGetProjectsQuery();
 
   const sidebarClassnames = `fixed flex flex-col h-[100%] shadow-xl transition-all duration-300 h-full z-40  bg-white ${isSidebarCollapsed ? "w-0 hidden" : "w-64"}`;
-  const contentWrapperRef = useRef<HTMLDivElement>(null);
+  const contentWrapperRef = home.useRef<HTMLDivElement>(null);
 
   return (
     <div className={sidebarClassnames}>
@@ -46,21 +30,26 @@ const Index = () => {
               <button
                 className="cursor-pointer py-3"
                 onClick={() => {
-                  dispatch(setIsSidebarCollapsed(!isSidebarCollapsed));
+                  dispatch(home.setIsSidebarCollapsed(!isSidebarCollapsed));
                 }}
               >
-                <X className="h-6 w-6 cursor-pointer text-gray-800 hover:text-gray-500"></X>
+                <home.X className="h-6 w-6 cursor-pointer text-gray-800 hover:text-gray-500"></home.X>
               </button>
             )}
           </div>
           <div className="flex items-center gap-0 border-y-[1.5px] border-gray-200 px-8 py-4">
-            <Image src="/logo.png" alt="logo" width={40} height={40}></Image>
+            <home.Image
+              src="/logo.png"
+              alt="logo"
+              width={40}
+              height={40}
+            ></home.Image>
             <div className="">
               <h3 className="text-md ml-4 font-bold tracking-wide">
-                Taman&apos;s Team
+                {`${custmer_name}`}&apos;s Team
               </h3>
               <div className="mt-1 ml-5 flex items-start gap-2">
-                <LockIcon className="mt-[0.1rem] h-3 w-3 text-gray-500"></LockIcon>
+                <home.LockIcon className="mt-[0.1rem] h-3 w-3 text-gray-500"></home.LockIcon>
                 <p className="text-xs text-gray-500">Private</p>
               </div>
             </div>
@@ -69,12 +58,24 @@ const Index = () => {
 
         <div ref={contentWrapperRef} className="flex-1 overflow-y-auto pb-20">
           <nav className="z-10 w-full">
-            <SidebarLink icon={HomeIcon} label="Home" href="/" />
-            <SidebarLink icon={Briefcase} label="Timeline" href="/timeline" />
-            <SidebarLink icon={Search} label="Search" href="/search" />
-            <SidebarLink icon={Settings} label="Settings" href="/settings" />
-            <SidebarLink icon={User} label="Users" href="/users" />
-            <SidebarLink icon={Users} label="Teams" href="/teams" />
+            <home.SidebarLink icon={home.HomeIcon} label="Home" href="/" />
+            <home.SidebarLink
+              icon={home.Briefcase}
+              label="Timeline"
+              href="/timeline"
+            />
+            <home.SidebarLink icon={home.User} label="Users" href="/users" />
+            <home.SidebarLink icon={home.Users} label="Teams" href="/teams" />
+            <home.SidebarLink
+              icon={home.Search}
+              label="Search"
+              href="/search"
+            />
+            <home.SidebarLink
+              icon={home.Settings}
+              label="Settings"
+              href="/settings"
+            />
           </nav>
 
           <button
@@ -83,17 +84,17 @@ const Index = () => {
           >
             <span className="">Projects</span>
             {showProjects ? (
-              <ChevronUp className="h-5 w-5 cursor-pointer" />
+              <home.ChevronUp className="h-5 w-5 cursor-pointer" />
             ) : (
-              <ChevronDown className="h-5 w-5 cursor-pointer" />
+              <home.ChevronDown className="h-5 w-5 cursor-pointer" />
             )}
           </button>
 
           {showProjects &&
             projects?.map((project) => (
-              <SidebarLink
+              <home.SidebarLink
                 key={project.id}
-                icon={Briefcase}
+                icon={home.Briefcase}
                 label={project.name}
                 href={`/projects/${project.id}`}
               />
@@ -105,35 +106,35 @@ const Index = () => {
           >
             <span className="">Priority</span>
             {showPriority ? (
-              <ChevronUp className="h-5 w-5 cursor-pointer" />
+              <home.ChevronUp className="h-5 w-5 cursor-pointer" />
             ) : (
-              <ChevronDown className="h-5 w-5 cursor-pointer" />
+              <home.ChevronDown className="h-5 w-5 cursor-pointer" />
             )}
           </button>
           {showPriority && (
             <>
-              <SidebarLink
-                icon={AlertCircle}
+              <home.SidebarLink
+                icon={home.AlertCircle}
                 label="Urgent"
                 href="/priority/urgent"
               />
-              <SidebarLink
-                icon={ShieldAlert}
+              <home.SidebarLink
+                icon={home.ShieldAlert}
                 label="High"
                 href="/priority/high"
               />
-              <SidebarLink
-                icon={AlertTriangle}
+              <home.SidebarLink
+                icon={home.AlertTriangle}
                 label="Medium"
                 href="/priority/medium"
               />
-              <SidebarLink
-                icon={AlertOctagon}
+              <home.SidebarLink
+                icon={home.AlertOctagon}
                 label="Low"
                 href="/priority/low"
               />
-              <SidebarLink
-                icon={Layers3}
+              <home.SidebarLink
+                icon={home.Layers3}
                 label="Backlog"
                 href="/priority/backlog"
               />

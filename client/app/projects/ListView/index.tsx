@@ -1,45 +1,43 @@
-import Header from '@/(components)/Header';
-import TaskCard from '@/(components)/TaskCard';
-import { Task, useGetTasksQuery } from '@/state/api';
-import React from 'react'
+import AddNewTask from "@/(components)/AddNewTask";
+import Header from "@/(components)/Header";
+import TaskCard from "@/(components)/TaskCard";
+import { Task, useGetTasksQuery } from "@/state/api";
+import React from "react";
 
-type props ={
-    id:string;
-    setIsModalNewTaskOpen:(isOpen:boolean) =>void;
-}
+type props = {
+  id: string;
+  setIsModalNewTaskOpen: (isOpen: boolean) => void;
+};
 
-const index = ({id,setIsModalNewTaskOpen}:props) => {
+const index = ({ id, setIsModalNewTaskOpen }: props) => {
+  const {
+    data: tasks,
+    error,
+    isLoading,
+  } = useGetTasksQuery({ projectId: Number(id) });
 
-    const {data:tasks,error,isLoading} = 
-    useGetTasksQuery({projectId: Number(id)});
-
-    if(isLoading) return <div>Loading...</div>
-    if (error) return <div>An error occured while bringing the tasks!</div>
-
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>An error occured while bringing the tasks!</div>;
 
   return (
-    <div className='px-4 pb-8 xl:px-6 '>
+    <div className="px-4 pb-8 xl:px-6">
       <div className="pt-5">
-        <Header name='List' 
+        <Header
+          name="List"
           buttonComponent={
-            <button 
-            className='flex items-center rounded bg-blue-500 px-3 py-2 text-white hover:bg-blue-600'
-            onClick={()=>setIsModalNewTaskOpen(true)}
-            >
-              Add Task
-            </button>
+            <AddNewTask
+              setIsModalNewTaskOpen={setIsModalNewTaskOpen}
+              text="Add Task"
+            ></AddNewTask>
           }
           isSmallText
         ></Header>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        {tasks?.map((task:Task)=>(
-            <TaskCard key={task.id} task={task}/>
-        ))}
-        
+        {tasks?.map((task: Task) => <TaskCard key={task.id} task={task} />)}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default index
+export default index;

@@ -22,6 +22,8 @@ import {
   PieChart,
   Pie,
   Cell,
+  LineChart,
+  Line,
 } from "recharts";
 
 export {
@@ -48,4 +50,6 @@ export {
   Pie,
   Cell,
   React,
+  LineChart,
+  Line,
 };
