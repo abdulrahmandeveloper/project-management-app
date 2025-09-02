@@ -1,16 +1,6 @@
 "use client";
 
 import * as home from "@/home/import";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
-import { useState } from "react";
-import {
-  handleChange,
-  priorityCount,
-  projectStatus,
-  statusCount,
-  taskDistribution,
-} from "./constants";
-import AddNewTask from "@/(components)/AddNewTask";
 
 const HomePage = () => {
   const {
@@ -20,27 +10,14 @@ const HomePage = () => {
   } = home.useGetTasksQuery({ projectId: parseInt("1") });
   const { data: projects, isLoading: isProjectsLoading } =
     home.useGetProjectsQuery();
-  const [selectedproject, setSelectedProject] = useState("");
-  const [isModalNewTaskOpen, setIsModalNewTaskOpen] = useState(false);
+  const [selectedproject, setSelectedProject] = home.useState("");
+  const [isModalNewTaskOpen, setIsModalNewTaskOpen] = home.useState(false);
 
   if (tasksLoading || isProjectsLoading) return <div>Loading..</div>;
   if (tasksError || !tasks || !projects) return <div>Error fetching data</div>;
 
-  priorityCount(tasks);
-  statusCount(projects);
-
-  const demo_tasks = [
-    { month: "Jan", tasks: 3 },
-    { month: "Feb", tasks: 5 },
-    { month: "Mar", tasks: 4 },
-    { month: "Apr", tasks: 7 },
-    { month: "May", tasks: 6 },
-    { month: "Jun", tasks: 5 },
-    { month: "Jul", tasks: 4 },
-    { month: "Aug", tasks: 1 },
-  ];
   return (
-    <div className="container h-full w-[100%] bg-transparent p-8">
+    <div className="container h-full w-full bg-transparent p-8">
       <home.Header name="Project Management Dashboard" />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="rounded-lg bg-white p-4 shadow">
@@ -48,7 +25,7 @@ const HomePage = () => {
             Task Priority Distribution
           </h3>
           <home.ResponsiveContainer width="100%" height={350}>
-            <home.BarChart data={taskDistribution}>
+            <home.BarChart data={home.taskDistribution(tasks)}>
               <home.CartesianGrid
                 strokeDasharray="3 3"
                 stroke={home.chartColors.barGrid}
@@ -72,20 +49,24 @@ const HomePage = () => {
               Project Status
             </h3>{" "}
             <div className="w-[40%] grid-cols-1">
-              <FormControl fullWidth>
-                <InputLabel id="select-label">Select Project</InputLabel>
-                <Select
+              <home.FormControl fullWidth>
+                <home.InputLabel id="select-label">
+                  Select Project
+                </home.InputLabel>
+                <home.Select
                   labelId="select-label"
                   id="select"
                   value={selectedproject}
                   label="Age"
-                  onChange={() => handleChange(event, setSelectedProject)}
+                  onChange={(event) =>
+                    home.handleChange(event, setSelectedProject)
+                  }
                 >
-                  <MenuItem value={10} className="text-black">
+                  <home.MenuItem value={10} className="text-black">
                     Ten
-                  </MenuItem>
-                </Select>
-              </FormControl>
+                  </home.MenuItem>
+                </home.Select>
+              </home.FormControl>
             </div>
           </div>
 
@@ -93,11 +74,11 @@ const HomePage = () => {
             <home.PieChart>
               <home.Pie
                 dataKey="count"
-                data={projectStatus}
+                data={home.projectStatus(projects)}
                 fill="#82ca9d"
                 label
               >
-                {projectStatus.map((entry, index) => (
+                {home.projectStatus(projects).map((entry, index) => (
                   <home.Cell
                     key={`cell-${index}`}
                     fill={home.COLORS[index % home.COLORS.length]}
@@ -115,7 +96,7 @@ const HomePage = () => {
           </h3>
           <div className="mb-4">
             {" "}
-            <home.LineChart data={demo_tasks} width={400} height={400}>
+            <home.LineChart data={home.demo_tasks} width={400} height={400}>
               <home.CartesianGrid strokeDasharray={"3 3"}></home.CartesianGrid>
               <home.XAxis dataKey={"month"}></home.XAxis>
               <home.YAxis></home.YAxis>
@@ -130,29 +111,58 @@ const HomePage = () => {
             </home.LineChart>
           </div>
         </div>
-        <div className="flex rounded-lg bg-white p-4 pb-12 shadow md:col-span-2">
+        <div className="flex rounded-lg bg-white p-4 shadow md:col-span-2">
           <div style={{ height: 400, width: "100%" }}>
             {" "}
             <div className="flex justify-between p-4">
               {" "}
               <h3 className="mb-4 text-lg font-semibold">Your Tasks</h3>
-              <AddNewTask
+              <home.AddNewTask
                 setIsModalNewTaskOpen={setIsModalNewTaskOpen}
                 text="Add Task"
-              ></AddNewTask>
+              ></home.AddNewTask>
             </div>
             <home.DataGrid
               rows={tasks}
               columns={home.column}
+              pageSizeOptions={[5, 10]}
               checkboxSelection
-              loading={tasksLoading}
-              getRowClassName={() => "data-grid-row"}
-              getCellClassName={() => "data-grid-cell"}
-              className={home.dataGridClassNames}
+              sx={{ border: 0, height: 350 }}
             />
           </div>
-          <div className="ml-10 flex rounded-lg bg-white p-4 pb-12 shadow">
-            <h3 className="mb-4 text-lg font-semibold">ToDo's</h3>
+          <div className="ml-10 rounded-lg bg-white shadow">
+            <h3 className="p-4 text-lg font-semibold">ToDo's</h3>
+            <home.TableContainer component={home.Paper}>
+              <home.Table sx={{ minWidth: 400 }}>
+                <home.TableHead>
+                  <home.TableRow>
+                    <home.TableCell width={120}>Project</home.TableCell>
+                    <home.TableCell width={200}>Tasks</home.TableCell>
+                    <home.TableCell>Due Date</home.TableCell>
+                  </home.TableRow>
+                </home.TableHead>
+                <home.TableBody>
+                  {home.todoTasks.map((row) => (
+                    <home.TableRow
+                      key={row.projects}
+                      sx={{
+                        "&:last-child td, &:last-child th": { border: 0 },
+                      }}
+                    >
+                      <home.TableCell component="th" scope="row">
+                        {row.projects}
+                      </home.TableCell>
+                      <home.TableCell component="th" scope="row">
+                        {row.tasks}
+                      </home.TableCell>
+                      <home.TableCell component="th" scope="row">
+                        {row.dudate}
+                      </home.TableCell>
+                    </home.TableRow>
+                  ))}
+                </home.TableBody>
+              </home.Table>
+            </home.TableContainer>
           </div>
         </div>
       </div>

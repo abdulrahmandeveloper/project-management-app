@@ -1,6 +1,3 @@
-export const dataGridClassNames =
-  "border border-gray-200 bg-white ";
-
 export const dataGridSxStyles = (isDarkMode: boolean) => {
   return {
     "& .MuiDataGrid-columnHeaders": {
